@@ -240,78 +240,34 @@ function renderApps() {
     filterApps();
 }
 
-
-let currentServerUrl = "";
-
-function openServerInFrame(url, title) {
-    if (!url || !url.startsWith("https://")) {
-        showToast("Invalid Server URL");
-        return;
-    }
-
-    currentServerUrl = url;
-
-    document.getElementById("serverModal").style.display = "none";
-
-    const viewer = document.getElementById("serverViewer");
-    const frame = document.getElementById("serverFrame");
-
-    document.getElementById("viewerTitle").innerText = title;
-    frame.src = url;
-
-    viewer.style.display = "flex";
-    document.body.style.overflow = "hidden";
-}
-
 function handleAppClick(appId) {
     const app = activeApps.find(item => item.id === appId);
     if (!app) return;
 
     if (app.servers.length === 1) {
-        openServerInFrame(app.servers[0].url, app.name);
+        window.open(app.servers[0].url, '_blank');
         return;
     }
 
-    const serverModal = document.getElementById("serverModal");
+    const serverModal = document.getElementById('serverModal');
+    const logoEl = document.getElementById('serverModalLogo');
+    const titleEl = document.getElementById('serverModalTitle');
+    const buttonsContainer = document.getElementById('serverButtonsList');
 
-    document.getElementById("serverModalLogo").src = app.img;
-    document.getElementById("serverModalTitle").innerText =
-        `${app.name} - Servers`;
+    logoEl.src = app.img;
+    titleEl.innerText = `${app.name} - Servers`;
 
-    document.getElementById("serverButtonsList").innerHTML =
-        app.servers.map((server, index) => `
-            <button class="btn-social btn-server"
-                onclick="openServerInFrame(
-                    '${server.url}',
-                    '${app.name} - ${server.name}'
-                )">
-                <i class="fa-solid fa-server"></i>
-                ${server.name}
-            </button>
-        `).join("");
+    buttonsContainer.innerHTML = app.servers.map(server => `
+        <a href="${server.url}" target="_blank" class="btn-social btn-server" onclick="closeServerModal()">
+            <i class="fa-solid fa-server"></i> ${server.name}
+        </a>
+    `).join('');
 
-    serverModal.style.display = "flex";
+    serverModal.style.display = 'flex';
 }
 
 function closeServerModal() {
-    document.getElementById("serverModal").style.display = "none";
-}
-
-function openServerExternally() {
-    if (currentServerUrl) {
-        window.open(currentServerUrl, "_blank", "noopener");
-    }
-}
-
-function closeServerViewer() {
-    const viewer = document.getElementById("serverViewer");
-    const frame = document.getElementById("serverFrame");
-
-    viewer.style.display = "none";
-    frame.src = "about:blank";
-
-    document.body.style.overflow = "";
-    currentServerUrl = "";
+    document.getElementById('serverModal').style.display = 'none';
 }
 
 function openThemeModal() {
