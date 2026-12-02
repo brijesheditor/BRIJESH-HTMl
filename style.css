@@ -814,3 +814,20 @@ body::before {
     visibility: visible;
     transform: translateX(-50%) translateY(0);
 }
+
+
+/* FIXED TOP BRAND HEADER */
+.brand-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    z-index: 9999 !important;
+}
+
+/* Space for fixed header */
+.app-container {
+    padding-top: 61px;
+}
