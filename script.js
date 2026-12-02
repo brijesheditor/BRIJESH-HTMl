@@ -314,8 +314,6 @@ function closeServerViewer() {
     currentServerUrl = "";
 }
 
-}
-
 function openThemeModal() {
     document.getElementById('themeModal').style.display = 'flex';
 }
