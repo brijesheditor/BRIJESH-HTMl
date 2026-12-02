@@ -10,6 +10,24 @@ const activeApps = [
     },
     {
         id: 76,
+        name: "RWA",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXU48rn6QBg-RAXnw1l85VypS5BBVx3-j3GZnC2h5msA&s",
+        servers: [
+            { name: "Server 1", url: "https://studyastra.xyz/rwa" },
+             
+        ]
+    },
+    {
+        id: 76,
+        name: "Selection way ",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYiM11Z0BtmGjrMRaVtJ3OqT5Z03_EhEDHQpQvZKhpuA&s=10",
+        servers: [
+            { name: "Server 1", url: "cooming soon" },
+             
+        ]
+    },
+    {
+        id: 76,
         name: "Eduteria",
         img: "https://i.postimg.cc/13xCjMbD/image-search-1787721768673.webp",
         servers: [
