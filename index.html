@@ -46,7 +46,7 @@
                 <img src="https://i.postimg.cc/FsRqbBxp/file-0000000046b0820babe3587df64706c1.png" alt="Logo">
             </div>
             <div class="splash-brand-title">MODGYANSPRINT</div>
-            <div class="splash-dev-name">Developer By Medxraosahab</div>
+            <div class="splash-dev-name"> Developer By Medxraosahab</div>
         </div>
     </div>
 
@@ -119,6 +119,31 @@
             </div>
         </div>
     </div>
+    
+<!-- MODGYANSPRINT SERVER VIEWER -->
+<div id="serverViewer" class="server-viewer">
+    <div class="viewer-header">
+        <div class="viewer-brand">
+            <img src="https://i.postimg.cc/FsRqbBxp/file-0000000046b0820babe3587df64706c1.png" alt="Logo">
+            <div>
+                <h2>MODGYANSPRINT</h2>
+                <p>Developer By Medxraosahab</p>
+            </div>
+        </div>
+        <button onclick="closeServerViewer()">✕</button>
+    </div>
+
+    <div class="viewer-toolbar">
+        <span id="viewerTitle">Loading Server...</span>
+        <button onclick="openServerExternally()">Open Outside</button>
+    </div>
+
+    <iframe id="serverFrame"
+        title="External Learning Server"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="fullscreen">
+    </iframe>
+</div>
 
     <!-- TOAST NOTIFICATION (TOP) -->
     <div id="toast">Notification</div>
