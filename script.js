@@ -13,7 +13,7 @@ const activeApps = [
         name: "RWA",
         img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXU48rn6QBg-RAXnw1l85VypS5BBVx3-j3GZnC2h5msA&s",
         servers: [
-            { name: "Server 1", url: "https://studyastra.xyz/rwa" },
+            { name: "Server 1", url: "https://studyastra.xyz/rwa" }
              
         ]
     },
