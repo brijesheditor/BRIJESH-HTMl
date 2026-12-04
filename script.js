@@ -22,7 +22,7 @@ const activeApps = [
         name: "Selection way ",
         img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYiM11Z0BtmGjrMRaVtJ3OqT5Z03_EhEDHQpQvZKhpuA&s=10",
         servers: [
-            { name: "Server 1", url: "http://sw.spidystudy.eu.cc" },
+            { name: "Server 1", url: "http://sw.spidystudy.eu.cc" }
              
         ]
     },
