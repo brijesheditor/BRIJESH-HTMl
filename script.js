@@ -18,7 +18,7 @@ const activeApps = [
         ]
     },
     {
-        id: 76,
+        id: 77,
         name: "Selection way ",
         img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYiM11Z0BtmGjrMRaVtJ3OqT5Z03_EhEDHQpQvZKhpuA&s=10",
         servers: [
@@ -27,7 +27,7 @@ const activeApps = [
         ]
     },
     {
-        id: 76,
+        id: 78,
         name: "Eduteria",
         img: "https://i.postimg.cc/13xCjMbD/image-search-1787721768673.webp",
         servers: [
