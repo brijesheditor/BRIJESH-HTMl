@@ -6,39 +6,25 @@
     <title>MODGYANSPRINT</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+
+<!-- VERCEL WEB ANALYTICS -->
+<script>
+  window.va = window.va || function () {
+    (window.vaq = window.vaq || []).push(arguments);
+  };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+    
 </head>
 
 <body data-theme="neon-gold" oncontextmenu="return false;">
 
-    <!-- DEVICE VERIFICATION SCREEN -->
-    <div id="authScreenWrapper" style="display: none;">
-        <div class="auth-card">
-            <div class="auth-logo">
-                <img src="https://i.postimg.cc/FsRqbBxp/file-0000000046b0820babe3587df64706c1.png" alt="Logo">
-            </div>
-            
-            <h2 class="auth-title">DEVICE VERIFICATION</h2>
-            <p class="auth-desc">Enter your access key from Get Key to unlock portal (24 Hours Validity).</p>
-            
-            <input type="text" id="accessKeyInput" class="key-input" maxlength="20" placeholder="ENTER ACCESS KEY">
-            
-            <button class="auth-btn btn-get" onclick="openAroLinks()">
-                <i class="fa-solid fa-key" style="color: #ffd700;"></i> Get Key
-            </button>
-            <button class="auth-btn btn-verify" onclick="verifyUserKey()">
-                <i class="fa-solid fa-lock-open"></i> Verify & Open App
-            </button>
-            
 
 
-            
-            <div class="auth-telegram-text">
-                Need a key? Join our <a href="https://t.me/+UlYLt73QR0MxYzdl" target="_blank">Telegram</a>
-            </div>
 
-            <div id="status-msg"></div>
-        </div>
-    </div>
+
+
+    
 
     <!-- SPLASH SCREEN -->
     <div id="splash-screen">
