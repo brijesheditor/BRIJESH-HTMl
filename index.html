@@ -1,30 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#080805">
     <title>MODGYANSPRINT</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 
-<!-- VERCEL WEB ANALYTICS -->
-<script>
-  window.va = window.va || function () {
-    (window.vaq = window.vaq || []).push(arguments);
-  };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-    
+    <script>
+      window.va = window.va || function () {
+        (window.vaq = window.vaq || []).push(arguments);
+      };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
 <body data-theme="neon-gold" oncontextmenu="return false;">
-
-
-
-
-
-
-    
 
     <!-- SPLASH SCREEN -->
     <div id="splash-screen">
@@ -38,18 +31,16 @@
     </div>
 
     <!-- COMMUNITY MODAL -->
-    <div id="popupModal" style="display: none;">
+    <div id="popupModal">
         <div class="modal-card">
-            <div class="modal-close-corner" onclick="closePopup()">✕</div>
+            <button class="modal-close-corner" onclick="closePopup()">✕</button>
             <img src="https://i.postimg.cc/FsRqbBxp/file-0000000046b0820babe3587df64706c1.png" class="modal-logo" alt="Logo">
-            <p class="modal-text">
-                Get instant access to free batches, test series and study updates.
-            </p>
+            <p class="modal-text">Get instant access to free batches, test series and study updates.</p>
             <div class="modal-buttons">
-                <a href="https://t.me/GYAN_SPRINT" target="_blank" class="btn-social btn-telegram">
+                <a href="https://t.me/GYAN_SPRINT" target="_blank" rel="noopener" class="btn-social btn-telegram">
                     <i class="fa-brands fa-telegram"></i> Telegram Channel
                 </a>
-                <a href="https://whatsapp.com/channel/0029VbAJdzrCBtx94mDyLf13" target="_blank" class="btn-social btn-whatsapp">
+                <a href="https://whatsapp.com/channel/0029VbAJdzrCBtx94mDyLf13" target="_blank" rel="noopener" class="btn-social btn-whatsapp">
                     <i class="fa-brands fa-whatsapp"></i> WhatsApp Channel
                 </a>
                 <button class="btn-social btn-close-main" onclick="closePopup()">Continue</button>
@@ -57,12 +48,31 @@
         </div>
     </div>
 
+    <!-- APP DETAILS POPUP -->
+    <div id="appDetailsModal" aria-hidden="true">
+        <div class="app-details-modal-card">
+            <button class="modal-close-corner" onclick="closeAppDetails()" aria-label="Close">✕</button>
+            <div class="details-logo-wrap">
+                <img id="detailsAppLogo" src="" alt="Application logo">
+            </div>
+            <h2 id="detailsAppName">Application Name</h2>
+            <p id="detailsAppSubtitle">Learning Platform</p>
+            <div class="details-divider"></div>
+            <p class="details-description">Tap below to open this learning application.</p>
+            <button class="details-open-btn" onclick="openSelectedApp()">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                OPEN APP
+            </button>
+            <button class="details-cancel-btn" onclick="closeAppDetails()">CANCEL</button>
+        </div>
+    </div>
+
     <!-- SERVER SELECTION MODAL -->
     <div id="serverModal">
         <div class="modal-card">
-            <div class="modal-close-corner" onclick="closeServerModal()">✕</div>
+            <button class="modal-close-corner" onclick="closeServerModal()">✕</button>
             <img id="serverModalLogo" src="" class="modal-logo" alt="Logo">
-            <h3 id="serverModalTitle" style="color:var(--neon-cyan); font-size:15px; margin-bottom:8px;">Select Server</h3>
+            <h3 id="serverModalTitle">Select Server</h3>
             <p class="modal-text">Please choose a server to open this app:</p>
             <div class="modal-buttons" id="serverButtonsList"></div>
         </div>
@@ -70,110 +80,112 @@
 
     <!-- THEME SELECTION MODAL -->
     <div id="themeModal">
-        <div class="modal-card" style="max-width: 320px;">
-            <div class="modal-close-corner" onclick="closeThemeModal()">✕</div>
-            <h3 style="color:var(--neon-cyan); font-size:15px; margin-bottom:4px;"><i class="fa-solid fa-palette"></i> Select Theme</h3>
+        <div class="modal-card theme-modal-card">
+            <button class="modal-close-corner" onclick="closeThemeModal()">✕</button>
+            <h3 class="theme-modal-title"><i class="fa-solid fa-palette"></i> Select Theme</h3>
             <p class="modal-text">Choose your preferred portal style:</p>
             <div class="modal-buttons">
                 <button class="theme-option-btn" onclick="setTheme('white')">
-                    <span class="theme-circle" style="background: #ffffff;"></span>
-                    <div>
-                        <div style="font-weight:700; font-size:12px;">White Theme</div>
-                        <div style="font-size:10px; color:var(--text-secondary);">Clean & Bright Light Mode</div>
-                    </div>
+                    <span class="theme-circle" style="background:#fff"></span>
+                    <span><b>White Theme</b><small>Clean & Bright Light Mode</small></span>
                 </button>
                 <button class="theme-option-btn" onclick="setTheme('black')">
-                    <span class="theme-circle" style="background: #000000;"></span>
-                    <div>
-                        <div style="font-weight:700; font-size:12px;">Black Theme</div>
-                        <div style="font-size:10px; color:var(--text-secondary);">Pure AMOLED Dark Night</div>
-                    </div>
+                    <span class="theme-circle" style="background:#000"></span>
+                    <span><b>Black Theme</b><small>Pure AMOLED Dark Night</small></span>
                 </button>
                 <button class="theme-option-btn" onclick="setTheme('neon-gold')">
-                    <span class="theme-circle" style="background: #ffd700;"></span>
-                    <div>
-                        <div style="font-weight:700; font-size:12px;">Neon Gold Theme</div>
-                        <div style="font-size:10px; color:var(--text-secondary);">Default Glassmorphism Theme</div>
-                    </div>
+                    <span class="theme-circle" style="background:#dcae48"></span>
+                    <span><b>Neon Gold Theme</b><small>Premium Gold Style</small></span>
                 </button>
                 <button class="theme-option-btn" onclick="setTheme('neon-cyberpunk')">
-                    <span class="theme-circle" style="background: #ff007f;"></span>
-                    <div>
-                        <div style="font-weight:700; font-size:12px;">Neon Cyberpunk</div>
-                        <div style="font-size:10px; color:var(--text-secondary);">Ultra Modern Cyan/Pink Glow</div>
-                    </div>
+                    <span class="theme-circle" style="background:#ff007f"></span>
+                    <span><b>Neon Cyberpunk</b><small>Ultra Modern Pink Theme</small></span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- TOAST NOTIFICATION (TOP) -->
+    <!-- TOAST -->
     <div id="toast">Notification</div>
 
     <!-- MAIN APP -->
-    <div class="app-container">
-        <!-- HEADER -->
-        <div class="brand-header">
-            <div class="header-profile">
-                <img src="https://i.postimg.cc/FsRqbBxp/file-0000000046b0820babe3587df64706c1.png" class="header-logo" alt="Logo">
-                <div class="header-titles">
-                    <h2>MODGYANSPRINT</h2>
-                    <p>EDUCATION MUST BE FREE FOR EVERYONE</p>
+    <main class="app-container">
+
+        <!-- HERO -->
+        <section class="hero-section">
+            <div class="hero-top">
+                <div class="hero-logo-ring">
+                    <img src="https://i.postimg.cc/FsRqbBxp/file-0000000046b0820babe3587df64706c1.png" alt="MODGYANSPRINT">
                 </div>
+                <button class="hero-notification" onclick="openCommunityPopup()" aria-label="Community">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
             </div>
-        </div>
+
+            <h1>Welcome to<br><span>MODGYANSPRINT</span></h1>
+            <p class="hero-tagline">Education Must Be <strong>Free</strong> For Everyone</p>
+        </section>
 
         <!-- TELEGRAM BANNER -->
         <div class="telegram-banner-box">
-            <a href="https://t.me/GYAN_SPRINT" target="_blank" class="telegram-banner">
+            <a href="https://t.me/GYAN_SPRINT" target="_blank" rel="noopener" class="telegram-banner">
                 <div class="tg-left">
-                    <i class="fa-brands fa-telegram tg-icon"></i>
+                    <div class="tg-icon-circle">
+                        <i class="fa-brands fa-telegram"></i>
+                    </div>
                     <div class="tg-text">
                         <h4>Join Our Telegram</h4>
-                        <p><span class="tg-sub-dot"></span> 51,458 JOINED</p>
+                        <p><span class="tg-sub-dot"></span> 51,458 JOINED <span class="tg-separator">•</span> Backup & Updates</p>
                     </div>
                 </div>
-                <i class="fa-solid fa-arrow-right tg-arrow"></i>
+                <span class="tg-join-btn">JOIN</span>
             </a>
         </div>
 
+        <!-- SEARCH -->
         <div class="header-search">
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchInput" placeholder="Search platforms or exams..." onkeyup="filterApps()">
+                <input type="text" id="searchInput" placeholder="Search platforms or exams..." autocomplete="off">
             </div>
         </div>
 
+        <!-- SECTION TITLE -->
         <div class="section-title">
             <div class="title-with-dot">
                 <span class="live-dot" id="live-dot-indicator"></span>
-                <span id="section-label">All Active App</span>
+                <span id="section-label">All Active Apps</span>
             </div>
-            <span id="header-count" style="color: var(--neon-cyan);">0 Available</span>
+            <span id="header-count">0 Available</span>
         </div>
 
-        <!-- ACTIVE APPS TAB -->
-        <div class="app-list" id="tab-active"></div>
+        <!-- APPS -->
+        <section class="app-list" id="tab-active"></section>
+        <section class="app-list hidden" id="tab-favorites"></section>
 
-        <!-- FAVORITES TAB -->
-        <div class="app-list hidden" id="tab-favorites"></div>
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <p>© 2026 MODGYANSPRINT</p>
+            <span>EDUCATION • LEARNING • GROWTH</span>
+        </footer>
+    </main>
 
-        <!-- BOTTOM NAVIGATION -->
-        <nav class="bottom-nav">
-            <button class="nav-item active" id="nav-active" onclick="switchTab('active', this)">
-                <i class="fa-solid fa-layer-group"></i>
-                <span>Active</span>
-            </button>
-            <button class="nav-item" id="nav-favorites" onclick="switchTab('favorites', this)">
-                <i class="fa-solid fa-heart"></i>
-                <span>Favorites</span>
-            </button>
-            <button class="nav-item" onclick="openThemeModal()">
-                <i class="fa-solid fa-palette"></i>
-                <span>Theme</span>
-            </button>
-        </nav>
-    </div>
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" id="nav-active" onclick="switchTab('active', this)">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" id="nav-favorites" onclick="switchTab('favorites', this)">
+            <i class="fa-solid fa-heart"></i>
+            <span>Favorites</span>
+        </button>
+        <button class="nav-item" onclick="openThemeModal()">
+            <i class="fa-solid fa-palette"></i>
+            <span>Theme</span>
+        </button>
+    </nav>
 
     <script src="script.js"></script>
 </body>
