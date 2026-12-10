@@ -536,64 +536,65 @@ if (document.readyState === "loading") {
   initializeApp();
 }
 
-/* NOTIFICATION SYSTEM */
 
-const notificationModal =
-    document.getElementById("notificationModal");
+/* NOTIFICATION LIKE SYSTEM */
 
-let notificationLiked = false;
+window.notificationLiked = false;
 
 try {
-    notificationLiked =
+    window.notificationLiked =
         localStorage.getItem("modgyansprint_notification_like") === "true";
-} catch (error) {}
-
-function openNotification() {
-    if (!notificationModal) return;
-
-    notificationModal.style.display = "flex";
-    updateNotificationLike();
+} catch (error) {
+    console.log("Like storage unavailable");
 }
 
-function closeNotification(event) {
-    if (
-        event &&
-        event.target !== notificationModal
-    ) {
-        return;
-    }
-
-    if (notificationModal) {
-        notificationModal.style.display = "none";
-    }
-}
-
-function updateNotificationLike() {
+window.updateNotificationLike = function () {
     const button = document.getElementById("notificationLike");
-    const count = document.getElementById("notificationLikeCount");
 
-    if (!button || !count) return;
+    if (!button) return;
 
-    button.classList.toggle("liked", notificationLiked);
+    button.classList.toggle("liked", window.notificationLiked);
 
     button.innerHTML = `
-        <i class="${notificationLiked
-            ? "fa-solid"
-            : "fa-regular"} fa-heart"></i>
-
-        <span>${notificationLiked ? "1 Like" : "0 Likes"}</span>
+        <i class="${window.notificationLiked ? "fa-solid" : "fa-regular"} fa-heart"></i>
+        <span>${window.notificationLiked ? "1 Like" : "0 Likes"}</span>
     `;
-}
+};
 
-function toggleNotificationLike() {
-    notificationLiked = !notificationLiked;
+window.toggleNotificationLike = function () {
+    window.notificationLiked = !window.notificationLiked;
 
     try {
         localStorage.setItem(
             "modgyansprint_notification_like",
-            String(notificationLiked)
+            String(window.notificationLiked)
         );
-    } catch (error) {}
+    } catch (error) {
+        console.log("Like could not be saved");
+    }
 
-    updateNotificationLike();
-}
+    window.updateNotificationLike();
+};
+
+window.openNotification = function () {
+    const modal = document.getElementById("notificationModal");
+
+    if (!modal) return;
+
+    modal.style.display = "flex";
+    window.updateNotificationLike();
+};
+
+window.closeNotification = function (event) {
+    const modal = document.getElementById("notificationModal");
+
+    if (!modal) return;
+
+    if (!event || event.target === modal) {
+        modal.style.display = "none";
+    }
+};
+
+document.addEventListener("DOMContentLoaded", function () {
+    window.updateNotificationLike();
+});
