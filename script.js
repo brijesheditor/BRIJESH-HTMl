@@ -26,7 +26,7 @@ const apps = [
     emoji: "📘",
     logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsPPJTx84nqujONE6xGDPWGjwhuKiN6-RoEl7hn5PmSg&s",
     subtitle: "Online Learning",
-    url: "https://www.pw.live/"
+    url: "https://physicswallah.studybeepro.in/auth"
   },
   {
     name: "SACHIN ACADEMY",
@@ -58,7 +58,7 @@ const apps = [
     emoji: "🏆",
     logo: "https://i.pinimg.com/736x/8c/18/fd/8c18fdf05a69fcafe789f6d2db1d4d33.jpg",
     subtitle: "Study Platform",
-    url: "https://nexttoppers.com/"
+    url: "https://nt.studybeepro.site/index.html"
   },
   {
     name: "SELECTION WAY TEST",
@@ -77,12 +77,12 @@ const apps = [
     url: "https://brijesheditor.github.io/Gyan-Sprint/rao.html"
   },
   {
-    name: "RAO SAHAB",
-    icon: "RS",
+    name: "VIDYAGRAM",
+    icon: "VG",
     emoji: "👨‍🏫",
-    logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHMaG9ppXYnnNOgOtCpCiGlPkBFLiI4uu1AN43GwkkLQ&s=10",
-    subtitle: "Rao & Sahab",
-    url: "https://brijesheditor.github.io/Gyan-Sprint/profile.html"
+    logo: "https://i.postimg.cc/FsRqbBxp/file-0000000046b0820babe3587df64706c1.png",
+    subtitle: "Smart learning Platform",
+    url: "https://vidyagram.studybeepro.site"
   },
   {
     name: "KGS TEST",
@@ -106,7 +106,7 @@ const apps = [
     emoji: "🎓",
     logo: "https://www.google.com/s2/favicons?domain=unacademy.com&sz=128",
     subtitle: "Online Classes",
-    url: "https://unacademy.com/"
+    url: "https://studyastra.xyz/unacademy"
   },
   {
     name: "RWA",
@@ -114,7 +114,7 @@ const apps = [
     emoji: "🏆",
     logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm0WVg13v36fnOpxRdVYr22dvqBq8We-qyvzzzMw59nQ&s",
     subtitle: "Exam Preparation",
-    url: "https://studybeepro.site/rwax/"
+    url: "http://rwa.studybeepro.site"
   },
   {
     name: "SELECTION WAY",
@@ -122,7 +122,7 @@ const apps = [
     emoji: "🏆",
     logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRquIqVyakcgsPuAsFkSm34nPLKZ_IY2W0-Rj5sd1-T-g&s=10",
     subtitle: "Exam Preparation",
-    url: "https://brijesheditor.github.io/Website-/"
+    url: "https://studyastra.xyz/selection-way"
   }
 ];
 
