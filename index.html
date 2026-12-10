@@ -30,6 +30,70 @@
         </div>
     </div>
 
+    <!-- NOTIFICATION UPDATES MODAL -->
+<div id="notificationModal" onclick="closeNotification(event)">
+
+    <div class="notification-panel">
+
+        <div class="notification-header">
+            <div class="notification-brand">
+                <img
+                    src="https://i.postimg.cc/FsRqbBxp/file-0000000046b0820babe3587df64706c1.png"
+                    alt="MODGYANSPRINT"
+                >
+                <h2>MODGYANSPRINT Updates</h2>
+            </div>
+
+            <button class="notification-close"
+                    onclick="closeNotification()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="notification-content">
+
+            <div class="notification-message">
+
+                <div class="notification-author">
+                    <img
+                        src="https://i.postimg.cc/FsRqbBxp/file-0000000046b0820babe3587df64706c1.png"
+                        alt="Admin"
+                    >
+
+                    <div>
+                        <h3>MODGYANSPRINT ADMIN</h3>
+                        <span>Latest Update</span>
+                    </div>
+                </div>
+
+                <h4>कैसे हैं आप सभी विद्यार्थी? 📚</h4>
+
+                <p>
+                    आपकी पढ़ाई कैसी चल रही है?
+                    रोज थोड़ा-थोड़ा पढ़ते रहिए और अपने लक्ष्य
+                    की तरफ आगे बढ़ते रहिए।
+                    आपकी मेहनत ही आपकी सबसे बड़ी ताकत है।
+                    ❤️
+                </p>
+
+                <div class="notification-divider"></div>
+
+                <button
+                    class="notification-like"
+                    id="notificationLike"
+                    onclick="toggleNotificationLike()"
+                >
+                    <i class="fa-regular fa-heart"></i>
+                    <span id="notificationLikeCount">0 Likes</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
     <!-- COMMUNITY MODAL -->
     <div id="popupModal">
         <div class="modal-card">
