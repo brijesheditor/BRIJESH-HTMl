@@ -1,4 +1,8 @@
 
+/* =====================================
+   MODGYANSPRINT V2 - APP DATA
+===================================== */
+
 const apps = [
   {
     name: "EDUTERIA",
@@ -122,6 +126,8 @@ const apps = [
   }
 ];
 
+/* ELEMENTS */
+
 const activeList = document.getElementById("tab-active");
 const favoritesList = document.getElementById("tab-favorites");
 const searchInput = document.getElementById("searchInput");
@@ -131,8 +137,10 @@ const sectionLabel = document.getElementById("section-label");
 const popupModal = document.getElementById("popupModal");
 const serverModal = document.getElementById("serverModal");
 const themeModal = document.getElementById("themeModal");
+const appDetailsModal = document.getElementById("appDetailsModal");
 
 let currentTab = "active";
+let selectedApp = null;
 let favorites = [];
 
 try {
@@ -145,14 +153,7 @@ try {
   favorites = [];
 }
 
-function saveFavorites() {
-  try {
-    localStorage.setItem(
-      "modgyansprint_favorites",
-      JSON.stringify(favorites)
-    );
-  } catch (error) {}
-}
+/* SAFE TEXT */
 
 function safeText(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -163,6 +164,19 @@ function safeText(value) {
     "'": "&#39;"
   })[char]);
 }
+
+/* FAVORITES */
+
+function saveFavorites() {
+  try {
+    localStorage.setItem(
+      "modgyansprint_favorites",
+      JSON.stringify(favorites)
+    );
+  } catch (error) {}
+}
+
+/* RENDER APPS */
 
 function renderApps() {
   const query = (searchInput?.value || "").trim().toLowerCase();
@@ -182,66 +196,89 @@ function renderApps() {
 
   if (!target) return;
 
-  target.innerHTML = filtered.map(app => {
-    const isFav = favorites.includes(app.name);
-
-    return `
-      <div class="app-card">
-        <div class="app-info">
-          <img
-            class="app-icon"
-            src="${safeText(app.logo)}"
-            alt="${safeText(app.name)}"
-            loading="lazy"
-            onerror="this.style.display='none'"
-          >
-
-          <div class="app-details">
-            <span class="app-name">
-              ${safeText(app.name)}
-            </span>
-
-            <span class="app-tag">
-              ${safeText(app.subtitle)}
-            </span>
-          </div>
-        </div>
-
-        <div class="app-actions">
-          <button
-            class="fav-btn ${isFav ? "active" : ""}"
-            type="button"
-            data-favorite="${safeText(app.name)}"
-            aria-label="Toggle favorite"
-          >
-            <i class="fa-solid fa-heart"></i>
-          </button>
-
-          <a
-            class="open-btn"
-            href="${safeText(app.url)}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            OPEN
-          </a>
-        </div>
-      </div>
-    `;
-  }).join("");
-
   if (filtered.length === 0) {
     target.innerHTML = `
-      <p style="text-align:center;padding:24px;color:var(--text-secondary)">
+      <p class="no-data">
         ${currentTab === "favorites"
           ? "No favorites saved yet."
           : "No apps found."}
       </p>
     `;
+  } else {
+    target.innerHTML = filtered.map((app, index) => {
+      const isFav = favorites.includes(app.name);
+
+      return `
+        <article
+          class="app-card"
+          data-app-index="${apps.indexOf(app)}"
+          tabindex="0"
+          role="button"
+          aria-label="View ${safeText(app.name)} details"
+        >
+          <div class="app-info">
+            <img
+              class="app-icon"
+              src="${safeText(app.logo)}"
+              alt="${safeText(app.name)}"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            >
+
+            <div class="app-details">
+              <span class="app-name">
+                ${safeText(app.name)}
+              </span>
+              <span class="app-tag">
+                ${safeText(app.subtitle)}
+              </span>
+            </div>
+          </div>
+
+          <div class="app-actions">
+            <button
+              class="fav-btn ${isFav ? "active" : ""}"
+              type="button"
+              data-favorite="${safeText(app.name)}"
+              aria-label="Toggle favorite for ${safeText(app.name)}"
+            >
+              <i class="fa-solid fa-heart"></i>
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
   }
 
+  /* APP CARD CLICK */
+
+  target.querySelectorAll("[data-app-index]").forEach(card => {
+    card.addEventListener("click", event => {
+      if (event.target.closest("[data-favorite]")) return;
+
+      const index = Number(card.dataset.appIndex);
+      const app = apps[index];
+
+      if (app) openAppDetails(app);
+    });
+
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+
+        const app = apps[Number(card.dataset.appIndex)];
+
+        if (app) openAppDetails(app);
+      }
+    });
+  });
+
+  /* FAVORITE BUTTON */
+
   target.querySelectorAll("[data-favorite]").forEach(button => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", event => {
+      event.stopPropagation();
+
       const name = button.getAttribute("data-favorite");
 
       favorites = favorites.includes(name)
@@ -250,6 +287,11 @@ function renderApps() {
 
       saveFavorites();
       renderApps();
+      showToast(
+        favorites.includes(name)
+          ? "Added to Favorites"
+          : "Removed from Favorites"
+      );
     });
   });
 
@@ -258,9 +300,70 @@ function renderApps() {
   }
 }
 
+/* APP DETAILS POPUP */
+
+function openAppDetails(app) {
+  if (!app || !appDetailsModal) return;
+
+  selectedApp = app;
+
+  const logo = document.getElementById("detailsAppLogo");
+  const name = document.getElementById("detailsAppName");
+  const subtitle = document.getElementById("detailsAppSubtitle");
+
+  if (logo) {
+    logo.src = app.logo;
+    logo.alt = app.name;
+    logo.onerror = function () {
+      this.style.display = "none";
+    };
+    logo.style.display = "block";
+  }
+
+  if (name) name.textContent = app.name;
+  if (subtitle) subtitle.textContent = app.subtitle;
+
+  appDetailsModal.style.display = "flex";
+  appDetailsModal.setAttribute("aria-hidden", "false");
+}
+
+function closeAppDetails() {
+  if (appDetailsModal) {
+    appDetailsModal.style.display = "none";
+    appDetailsModal.setAttribute("aria-hidden", "true");
+  }
+
+  selectedApp = null;
+}
+
+/* OPEN APP ONLY AFTER BUTTON CLICK */
+
+function openSelectedApp() {
+  if (!selectedApp || !selectedApp.url) {
+    showToast("Application link not available");
+    return;
+  }
+
+  const url = selectedApp.url;
+
+  // Open directly from the button click to avoid popup blocking.
+  const newWindow = window.open(url, "_blank", "noopener,noreferrer");
+
+  if (!newWindow) {
+    showToast("Please allow pop-ups in your browser");
+    return;
+  }
+
+  closeAppDetails();
+}
+
+/* SEARCH */
+
 function filterApps() {
   renderApps();
 }
+
+/* TAB SWITCHING */
 
 function switchTab(tab) {
   currentTab = tab === "favorites" ? "favorites" : "active";
@@ -283,12 +386,14 @@ function switchTab(tab) {
 
   if (sectionLabel) {
     sectionLabel.textContent = currentTab === "active"
-      ? "All Active App"
+      ? "All Active Apps"
       : "Favorite Apps";
   }
 
   renderApps();
 }
+
+/* THEME */
 
 function openThemeModal() {
   if (themeModal) themeModal.style.display = "flex";
@@ -318,13 +423,23 @@ function setTheme(theme) {
   showToast("Theme updated");
 }
 
+/* COMMUNITY POPUP */
+
+function openCommunityPopup() {
+  if (popupModal) popupModal.style.display = "flex";
+}
+
 function closePopup() {
   if (popupModal) popupModal.style.display = "none";
 }
 
+/* SERVER MODAL - KEPT FOR FUTURE USE */
+
 function closeServerModal() {
   if (serverModal) serverModal.style.display = "none";
 }
+
+/* TOAST */
 
 function showToast(message) {
   const toast = document.getElementById("toast");
@@ -339,17 +454,10 @@ function showToast(message) {
   }, 2200);
 }
 
-
+/* INITIALIZE */
 
 function initializeApp() {
-  // Hide splash screen after app initialization
   const splashScreen = document.getElementById("splash-screen");
-
-  if (splashScreen) {
-    setTimeout(() => {
-      splashScreen.classList.add("hide-splash");
-    }, 900);
-  }
 
   try {
     const savedTheme = localStorage.getItem("modgyansprint_theme");
@@ -361,35 +469,66 @@ function initializeApp() {
 
   if (!activeList || !favoritesList) {
     console.error("App list container not found in index.html");
+
+    if (splashScreen) {
+      splashScreen.classList.add("hide-splash");
+    }
+
     return;
   }
 
   activeList.classList.remove("hidden");
-  activeList.style.display = "flex";
+  favoritesList.classList.add("hidden");
 
   if (searchInput) {
     searchInput.addEventListener("input", filterApps);
   }
 
-  [popupModal, serverModal, themeModal].forEach(modal => {
+  [popupModal, serverModal, themeModal, appDetailsModal].forEach(modal => {
     modal?.addEventListener("click", event => {
       if (event.target === modal) {
         modal.style.display = "none";
+
+        if (modal === appDetailsModal) {
+          selectedApp = null;
+          modal.setAttribute("aria-hidden", "true");
+        }
       }
     });
   });
 
   renderApps();
 
+  // Hide splash after app content is ready.
+  if (splashScreen) {
+    setTimeout(() => {
+      splashScreen.classList.add("hide-splash");
+    }, 850);
+  }
+
+  // Community popup once per browser session.
   try {
     if (!sessionStorage.getItem("modgyansprint_popup_seen")) {
       setTimeout(() => {
         if (popupModal) popupModal.style.display = "flex";
         sessionStorage.setItem("modgyansprint_popup_seen", "1");
-      }, 700);
+      }, 1600);
     }
   } catch (error) {}
 }
+
+/* ESCAPE KEY CLOSES MODALS */
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeAppDetails();
+    closeThemeModal();
+    closePopup();
+    closeServerModal();
+  }
+});
+
+/* START */
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initializeApp);
