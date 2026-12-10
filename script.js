@@ -96,7 +96,7 @@ const apps = [
     name: "GYAN SPRINT BOOKS",
     icon: "PB",
     emoji: "📚",
-    logo: "https://files.catbox.moe/1wwjyz.jpg",
+    logo: "https://imgbasket.com/i/OulzGZkOq5g23NF4ecPUTw.png",
     subtitle: "Books & Study Material",
     url: "https://t.me/+4udjOfHg6UY0NTFl"
   },
