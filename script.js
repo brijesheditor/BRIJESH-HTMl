@@ -339,7 +339,8 @@ function showToast(message) {
   }, 2200);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+
+function initializeApp() {
   try {
     const savedTheme = localStorage.getItem("modgyansprint_theme");
 
@@ -347,6 +348,14 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.setAttribute("data-theme", savedTheme);
     }
   } catch (error) {}
+
+  if (!activeList || !favoritesList) {
+    console.error("App list container not found in index.html");
+    return;
+  }
+
+  activeList.classList.remove("hidden");
+  activeList.style.display = "flex";
 
   if (searchInput) {
     searchInput.addEventListener("input", filterApps);
@@ -365,12 +374,15 @@ document.addEventListener("DOMContentLoaded", () => {
   try {
     if (!sessionStorage.getItem("modgyansprint_popup_seen")) {
       setTimeout(() => {
-        if (popupModal) {
-          popupModal.style.display = "flex";
-        }
-
+        if (popupModal) popupModal.style.display = "flex";
         sessionStorage.setItem("modgyansprint_popup_seen", "1");
       }, 700);
     }
   } catch (error) {}
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeApp);
+} else {
+  initializeApp();
+}
