@@ -340,7 +340,17 @@ function showToast(message) {
 }
 
 
+
 function initializeApp() {
+  // Hide splash screen after app initialization
+  const splashScreen = document.getElementById("splash-screen");
+
+  if (splashScreen) {
+    setTimeout(() => {
+      splashScreen.classList.add("hide-splash");
+    }, 900);
+  }
+
   try {
     const savedTheme = localStorage.getItem("modgyansprint_theme");
 
