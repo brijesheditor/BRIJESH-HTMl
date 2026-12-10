@@ -553,11 +553,14 @@ window.updateNotificationLike = function () {
 
     if (!button) return;
 
+    const baseLikes = 638272;
+    const totalLikes = baseLikes + (window.notificationLiked ? 1 : 0);
+
     button.classList.toggle("liked", window.notificationLiked);
 
     button.innerHTML = `
         <i class="${window.notificationLiked ? "fa-solid" : "fa-regular"} fa-heart"></i>
-        <span>${window.notificationLiked ? "1 Like" : "0 Likes"}</span>
+        <span>${totalLikes.toLocaleString("en-IN")} Likes</span>
     `;
 };
 
