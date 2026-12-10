@@ -535,3 +535,65 @@ if (document.readyState === "loading") {
 } else {
   initializeApp();
 }
+
+/* NOTIFICATION SYSTEM */
+
+const notificationModal =
+    document.getElementById("notificationModal");
+
+let notificationLiked = false;
+
+try {
+    notificationLiked =
+        localStorage.getItem("modgyansprint_notification_like") === "true";
+} catch (error) {}
+
+function openNotification() {
+    if (!notificationModal) return;
+
+    notificationModal.style.display = "flex";
+    updateNotificationLike();
+}
+
+function closeNotification(event) {
+    if (
+        event &&
+        event.target !== notificationModal
+    ) {
+        return;
+    }
+
+    if (notificationModal) {
+        notificationModal.style.display = "none";
+    }
+}
+
+function updateNotificationLike() {
+    const button = document.getElementById("notificationLike");
+    const count = document.getElementById("notificationLikeCount");
+
+    if (!button || !count) return;
+
+    button.classList.toggle("liked", notificationLiked);
+
+    button.innerHTML = `
+        <i class="${notificationLiked
+            ? "fa-solid"
+            : "fa-regular"} fa-heart"></i>
+
+        <span>${notificationLiked ? "1 Like" : "0 Likes"}</span>
+    `;
+}
+
+function toggleNotificationLike() {
+    notificationLiked = !notificationLiked;
+
+    try {
+        localStorage.setItem(
+            "modgyansprint_notification_like",
+            String(notificationLiked)
+        );
+    } catch (error) {}
+
+    updateNotificationLike();
+}
