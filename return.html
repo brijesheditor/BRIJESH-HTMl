@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Back | GYAN SPRINT</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at top, #44300d, transparent 45%),
+    #090d16;
+}
+
+.card {
+  width: 100%;
+  max-width: 390px;
+  padding: 35px 24px;
+  text-align: center;
+  border: 1px solid #9b792e;
+  border-radius: 25px;
+  background: rgba(20, 25, 37, 0.95);
+  box-shadow: 0 15px 50px #0009;
+}
+
+.check {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #10150c;
+  background: linear-gradient(135deg, #ffe18a, #c99b35);
+  font-size: 42px;
+  font-weight: bold;
+}
+
+h1 {
+  color: #f6d47e;
+  font-size: 27px;
+  margin-bottom: 13px;
+}
+
+p {
+  color: #b8c0cf;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.brand {
+  margin-top: 24px;
+  color: #f6d47e;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+button {
+  width: 100%;
+  margin-top: 28px;
+  padding: 16px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #ffe18a, #c99b35);
+  color: #17120a;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.note {
+  margin-top: 18px;
+  font-size: 11px;
+  color: #788397;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="check">✓</div>
+
+  <h1>Welcome Back!</h1>
+
+  <p>
+    You have returned to GYAN SPRINT.
+    Thank you for visiting. You can now continue
+    to the website.
+  </p>
+
+  <div class="brand">GYAN SPRINT</div>
+
+  <button onclick="location.href='https://gyansprint.vercel.app/'">
+    Continue to Site 🤠
+  </button>
+
+  <div class="note">
+    Study Smart. Learn More. Grow More.
+  </div>
+</div>
+
+</body>
+</html>
