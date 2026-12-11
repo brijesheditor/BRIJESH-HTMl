@@ -99,36 +99,81 @@
 
 
 
+
 <!-- DEVICE VERIFICATION SCREEN -->
-    <div id="authScreenWrapper" style="display: none;">
-        <div class="auth-card">
-            <div class="auth-logo">
-                <img src="https://i.postimg.cc/xdvmqvSS/image-search-1788852293975.png" alt="Logo">
-            </div>
-            
-            <h2 class="auth-title">DEVICE VERIFICATION</h2>
-            <p class="auth-desc">Enter your access key from Get Key to unlock portal (24 Hours Validity).</p>
-            
-            <input type="text" id="accessKeyInput" class="key-input" maxlength="20" placeholder="ENTER ACCESS KEY">
-            
-            <button class="auth-btn btn-get" onclick="openAroLinks()">
-                <i class="fa-solid fa-key" style="color: #ffd700;"></i> Get Key
-            </button>
-            <button class="auth-btn btn-verify" onclick="verifyUserKey()">
-                <i class="fa-solid fa-lock-open"></i> Verify & Open App
-            </button>
-            
-            <button class="auth-btn btn-youtube-tutorial" onclick="window.open('https://youtu.be/qN80pm0tJjk', '_blank')">
-                <i class="fa-brands fa-youtube"></i> Watch Tutorial On YouTube
-            </button>
-
-            <div class="auth-telegram-text">
-                Need a key? Join our <a href="https://t.me/Study_group_App" target="_blank">Telegram</a>
-            </div>
-
-            <div id="status-msg"></div>
+<div id="authScreenWrapper">
+    
+    <!-- VERIFICATION FORM -->
+    <div class="auth-card" id="authFormScreen">
+        
+        <div class="auth-logo">
+            <img src="https://i.postimg.cc/xdvmqvSS/image-search-1788852293975.png" alt="Logo">
         </div>
+        
+        <h2 class="auth-title">DEVICE VERIFICATION</h2>
+        <p class="auth-desc">
+            Enter your access key from Get Key to unlock portal (24 Hours Validity).
+        </p>
+        
+        <input
+            type="text"
+            id="accessKeyInput"
+            class="key-input"
+            maxlength="20"
+            placeholder="ENTER ACCESS KEY"
+        >
+        
+        <button class="auth-btn btn-get" onclick="openAroLinks()">
+            <i class="fa-solid fa-key" style="color: #ffd700;"></i>
+            Get Key
+        </button>
+        
+        <button class="auth-btn btn-verify" onclick="verifyUserKey()">
+            <i class="fa-solid fa-lock-open"></i>
+            Verify & Open App
+        </button>
+        
+        <button class="auth-btn btn-youtube-tutorial"
+                onclick="window.open('https://youtu.be/qN80pm0tJjk', '_blank')">
+            <i class="fa-brands fa-youtube"></i>
+            Watch Tutorial On YouTube
+        </button>
+
+        <div class="auth-telegram-text">
+            Need a key? Join our
+            <a href="https://t.me/Study_group_App" target="_blank">Telegram</a>
+        </div>
+
+        <div id="status-msg"></div>
+        
     </div>
+
+
+    <!-- VERIFICATION SUCCESS SCREEN -->
+    <div class="auth-card" id="authSuccessScreen" style="display: none;">
+        
+        <div class="auth-logo">
+            <i class="fa-solid fa-circle-check"
+               style="font-size: 55px; color: #22c55e;"></i>
+        </div>
+
+        <h2 class="auth-title">VERIFICATION SUCCESSFUL!</h2>
+
+        <p class="auth-desc">
+            Your device has been verified successfully.
+            Enjoy 24 Hours Access!
+        </p>
+
+        <button class="auth-btn btn-verify"
+                onclick="continueToSite()">
+            <i class="fa-solid fa-arrow-right"></i>
+            Continue to Site 🤠
+        </button>
+        
+    </div>
+
+</div>
+
 
 
 
