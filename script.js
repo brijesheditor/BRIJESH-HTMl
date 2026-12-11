@@ -184,87 +184,182 @@ function saveFavorites() {
 
 
 
-// DEVICE VERIFICATION SYSTEM FUNCTIONS
+
+// =====================================
+// MODGYANSPRINT DEVICE VERIFICATION
+// 24 HOURS LOCAL STORAGE SYSTEM
+// =====================================
+
+const AUTH_VALIDITY_MS = 24 * 60 * 60 * 1000;
+
 function openAroLinks() {
     const apiToken = "0aa19e644db340e405f3b7654cdc70f70d705966";
-    const targetUrl = "https://vidyagramkey.madxrohitbihar-1ce.workers.dev/";
-    const apiUrl = `https://arolinks.com/api?api=${apiToken}&url=${encodeURIComponent(targetUrl)}`;
+    const targetUrl =
+        "https://vidyagramkey.madxrohitbihar-1ce.workers.dev/";
 
-    const msgDiv = document.getElementById("status-msg");
-    msgDiv.style.color = "var(--neon-cyan)";
-    msgDiv.innerText = "Generating Link...";
-    showToast("Generating Access Link...");
+    const apiUrl =
+        `https://arolinks.com/api?api=${apiToken}&url=${encodeURIComponent(targetUrl)}`;
+
+    const msg = document.getElementById("status-msg");
+
+    msg.textContent = "Generating Verification Link...";
+    msg.style.color = "var(--neon-cyan)";
 
     fetch(apiUrl)
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) throw new Error("Network error");
+            return response.json();
+        })
         .then(data => {
             if (data.status === "success" && data.shortenedUrl) {
                 window.location.href = data.shortenedUrl;
             } else {
-                msgDiv.style.color = "#ff4444";
-                msgDiv.innerText = "Error generating link!";
-                showToast("Error generating link!");
+                throw new Error("Link generation failed");
             }
         })
         .catch(() => {
-            msgDiv.style.color = "#ff4444";
-            msgDiv.innerText = "Network Error!";
-            showToast("Network Error!");
+            msg.textContent = "Unable to generate link. Try again.";
+            msg.style.color = "#ff4444";
         });
 }
 
+
+// VERIFY ACCESS KEY
 function verifyUserKey() {
-    const userKey = document.getElementById("accessKeyInput").value.trim().toUpperCase();
-    const msgDiv = document.getElementById("status-msg");
 
-    const targetLen = 20;
-    if (userKey.length !== targetLen || !userKey.startsWith("MAD") || !userKey.endsWith("APP")) {
-        msgDiv.style.color = "#ff4444";
-        msgDiv.innerText = "⚠️ Invalid Access Key!";
-        showToast("⚠️ Invalid Access Key!");
+    const input = document.getElementById("accessKeyInput");
+    const msg = document.getElementById("status-msg");
+
+    const userKey = input.value.trim().toUpperCase();
+
+    if (
+        userKey.length !== 20 ||
+        !userKey.startsWith("MAD") ||
+        !userKey.endsWith("APP")
+    ) {
+        msg.textContent = "Invalid Access Key!";
+        msg.style.color = "#ff4444";
         return;
     }
 
-    let usedKeys = JSON.parse(localStorage.getItem("usedKeysRegistry")) || {};
-    const currentTime = new Date().getTime();
+    try {
 
-    if (usedKeys[userKey]) {
-        msgDiv.style.color = "#ff4444";
-        msgDiv.innerText = "⚠️ This key has already been used! Please generate a new key.";
-        showToast("⚠️ Key already used!");
-        return;
-    }
+        const usedKeys = JSON.parse(
+            localStorage.getItem("usedKeysRegistry") || "{}"
+        );
 
-    usedKeys[userKey] = currentTime;
-    localStorage.setItem("usedKeysRegistry", JSON.stringify(usedKeys));
-
-    const keyExpiryDuration = 24 * 60 * 60 * 1000; // 24 Hours
-    const globalExpiryTime = currentTime + keyExpiryDuration;
-    localStorage.setItem("appAuthExpiry", globalExpiryTime);
-
-    msgDiv.style.color = "var(--neon-green)";
-    msgDiv.innerText = "Portal Unlocked Successfully!";
-    showToast("Portal Unlocked Successfully!");
-
-    setTimeout(() => {
-        document.getElementById("authScreenWrapper").style.display = "none";
-    }, 600);
-}
-
-function checkAuthStatus() {
-    const expiryTime = localStorage.getItem("appAuthExpiry");
-    const currentTime = new Date().getTime();
-    const isVerified = expiryTime && currentTime < expiryTime;
-
-    const authWrapper = document.getElementById('authScreenWrapper');
-    if (authWrapper) {
-        if (isVerified) {
-            authWrapper.style.display = 'none';
-        } else {
-            authWrapper.style.display = 'flex';
+        if (usedKeys[userKey]) {
+            msg.textContent = "This key has already been used!";
+            msg.style.color = "#ff4444";
+            return;
         }
+
+        const now = Date.now();
+
+        usedKeys[userKey] = now;
+
+        localStorage.setItem(
+            "usedKeysRegistry",
+            JSON.stringify(usedKeys)
+        );
+
+        localStorage.setItem(
+            "appAuthExpiry",
+            String(now + AUTH_VALIDITY_MS)
+        );
+
+        showVerificationSuccess();
+
+    } catch (error) {
+
+        msg.textContent = "Browser storage unavailable!";
+        msg.style.color = "#ff4444";
+
     }
 }
+
+
+// SHOW SUCCESS PAGE
+function showVerificationSuccess() {
+
+    const form = document.querySelector(
+        "#authScreenWrapper .auth-card:not(#authSuccessScreen)"
+    );
+
+    const success = document.getElementById(
+        "authSuccessScreen"
+    );
+
+    if (form) form.style.display = "none";
+
+    if (success) success.style.display = "block";
+
+    showToast("Verification Successful!");
+}
+
+
+// CONTINUE TO HOME
+function continueToSite() {
+
+    const wrapper = document.getElementById(
+        "authScreenWrapper"
+    );
+
+    if (wrapper) {
+        wrapper.style.display = "none";
+    }
+
+    showToast("Welcome to MODGYANSPRINT!");
+}
+
+
+// CHECK 24 HOURS
+function checkAuthStatus() {
+
+    const wrapper = document.getElementById(
+        "authScreenWrapper"
+    );
+
+    if (!wrapper) return;
+
+    let expiry = 0;
+
+    try {
+        expiry = Number(
+            localStorage.getItem("appAuthExpiry") || 0
+        );
+    } catch (error) {}
+
+    const verified = expiry > Date.now();
+
+    if (verified) {
+
+        wrapper.style.display = "none";
+
+    } else {
+
+        wrapper.style.display = "flex";
+
+        const form = document.querySelector(
+            "#authScreenWrapper .auth-card:not(#authSuccessScreen)"
+        );
+
+        const success = document.getElementById(
+            "authSuccessScreen"
+        );
+
+        if (form) form.style.display = "block";
+
+        if (success) success.style.display = "none";
+
+        // Expired verification
+        try {
+            localStorage.removeItem("appAuthExpiry");
+        } catch (error) {}
+
+    }
+}
+
 
 
 
@@ -554,6 +649,8 @@ function showToast(message) {
 /* INITIALIZE */
 
 function initializeApp() {
+   checkAuthStatus();
+   
   const splashScreen = document.getElementById("splash-screen");
 
   try {
