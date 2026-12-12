@@ -185,179 +185,142 @@ function saveFavorites() {
 
 
 
-// =====================================
-// MODGYANSPRINT DEVICE VERIFICATION
-// 24 HOURS LOCAL STORAGE SYSTEM
-// =====================================
+
+/* =====================================
+   GYAN SPRINT - CLOUDFLARE VERIFICATION
+   24 HOURS SERVER VALIDATION
+===================================== */
 
 const AUTH_VALIDITY_MS = 24 * 60 * 60 * 1000;
 
+const VERIFY_API =
+  "https://modgyansprint-verification.sigma62042-0d0.workers.dev";
+
+const AROLINKS_URL = "https://arolinks.com/smZeRW";
+
 function openAroLinks() {
-    const apiToken = "0aa19e644db340e405f3b7654cdc70f70d705966";
-    const targetUrl =
-        "https://vidyagramkey.madxrohitbihar-1ce.workers.dev/";
-
-    const apiUrl =
-        `https://arolinks.com/api?api=${apiToken}&url=${encodeURIComponent(targetUrl)}`;
-
-    const msg = document.getElementById("status-msg");
-
-    msg.textContent = "Generating Verification Link...";
-    msg.style.color = "var(--neon-cyan)";
-
-    fetch(apiUrl)
-        .then(response => {
-            if (!response.ok) throw new Error("Network error");
-            return response.json();
-        })
-        .then(data => {
-            if (data.status === "success" && data.shortenedUrl) {
-                window.location.href = data.shortenedUrl;
-            } else {
-                throw new Error("Link generation failed");
-            }
-        })
-        .catch(() => {
-            msg.textContent = "Unable to generate link. Try again.";
-            msg.style.color = "#ff4444";
-        });
+  window.location.href = AROLINKS_URL;
 }
 
+// VERIFY ACCESS KEY WITH CLOUDFLARE
+async function verifyUserKey() {
+  const input = document.getElementById("accessKeyInput");
+  const msg = document.getElementById("status-msg");
 
-// VERIFY ACCESS KEY
-function verifyUserKey() {
+  const userKey = input.value.trim().toUpperCase();
 
-    const input = document.getElementById("accessKeyInput");
-    const msg = document.getElementById("status-msg");
+  if (!/^GYAN[A-Z2-9]{14}RAO$/.test(userKey)) {
+    msg.textContent = "Invalid GYAN SPRINT Access Key!";
+    msg.style.color = "#ff4444";
+    return;
+  }
 
-    const userKey = input.value.trim().toUpperCase();
+  msg.textContent = "Checking your access key...";
+  msg.style.color = "var(--neon-cyan)";
 
-    if (
-        userKey.length !== 20 ||
-        !userKey.startsWith("MAD") ||
-        !userKey.endsWith("APP")
-    ) {
-        msg.textContent = "Invalid Access Key!";
-        msg.style.color = "#ff4444";
-        return;
+  try {
+    const response = await fetch(VERIFY_API + "/api/verify", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ key: userKey })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success || !data.token) {
+      throw new Error(data.error || "Verification failed");
     }
 
-    try {
+    // SAVE SERVER-ISSUED TOKEN
+    localStorage.setItem("gyansprint_access_token", data.token);
+    localStorage.setItem("appAuthExpiry", String(data.expiry));
 
-        const usedKeys = JSON.parse(
-            localStorage.getItem("usedKeysRegistry") || "{}"
-        );
+    showVerificationSuccess();
 
-        if (usedKeys[userKey]) {
-            msg.textContent = "This key has already been used!";
-            msg.style.color = "#ff4444";
-            return;
-        }
-
-        const now = Date.now();
-
-        usedKeys[userKey] = now;
-
-        localStorage.setItem(
-            "usedKeysRegistry",
-            JSON.stringify(usedKeys)
-        );
-
-        localStorage.setItem(
-            "appAuthExpiry",
-            String(now + AUTH_VALIDITY_MS)
-        );
-
-        showVerificationSuccess();
-
-    } catch (error) {
-
-        msg.textContent = "Browser storage unavailable!";
-        msg.style.color = "#ff4444";
-
-    }
+  } catch (error) {
+    msg.textContent = error.message || "Verification failed. Try again.";
+    msg.style.color = "#ff4444";
+  }
 }
 
-
-// SHOW SUCCESS PAGE
+// SHOW SUCCESS SCREEN
 function showVerificationSuccess() {
+  const form = document.getElementById("authFormScreen");
+  const success = document.getElementById("authSuccessScreen");
 
-    const form = document.querySelector(
-        "#authScreenWrapper .auth-card:not(#authSuccessScreen)"
-    );
+  if (form) form.style.display = "none";
+  if (success) success.style.display = "block";
 
-    const success = document.getElementById(
-        "authSuccessScreen"
-    );
-
-    if (form) form.style.display = "none";
-
-    if (success) success.style.display = "block";
-
-    showToast("Verification Successful!");
+  showToast("Verification Successful!");
 }
 
-
-// CONTINUE TO HOME
+// CONTINUE TO WEBSITE
 function continueToSite() {
+  const wrapper = document.getElementById("authScreenWrapper");
 
-    const wrapper = document.getElementById(
-        "authScreenWrapper"
-    );
+  if (wrapper) wrapper.style.display = "none";
 
-    if (wrapper) {
-        wrapper.style.display = "none";
-    }
-
-    showToast("Welcome to MODGYANSPRINT!");
+  showToast("Welcome to MODGYANSPRINT!");
 }
 
+// CHECK TOKEN WITH CLOUDFLARE
+async function checkAuthStatus() {
+  const wrapper = document.getElementById("authScreenWrapper");
 
-// CHECK 24 HOURS
-function checkAuthStatus() {
+  if (!wrapper) return false;
 
-    const wrapper = document.getElementById(
-        "authScreenWrapper"
+  let token = "";
+
+  try {
+    token = localStorage.getItem("gyansprint_access_token") || "";
+  } catch (error) {}
+
+  if (!token) {
+    showVerificationForm();
+    return false;
+  }
+
+  try {
+    const response = await fetch(
+      VERIFY_API + "/api/check?token=" + encodeURIComponent(token),
+      { method: "GET", cache: "no-store" }
     );
 
-    if (!wrapper) return;
+    const data = await response.json();
 
-    let expiry = 0;
-
-    try {
-        expiry = Number(
-            localStorage.getItem("appAuthExpiry") || 0
-        );
-    } catch (error) {}
-
-    const verified = expiry > Date.now();
-
-    if (verified) {
-
-        wrapper.style.display = "none";
-
-    } else {
-
-        wrapper.style.display = "flex";
-
-        const form = document.querySelector(
-            "#authScreenWrapper .auth-card:not(#authSuccessScreen)"
-        );
-
-        const success = document.getElementById(
-            "authSuccessScreen"
-        );
-
-        if (form) form.style.display = "block";
-
-        if (success) success.style.display = "none";
-
-        // Expired verification
-        try {
-            localStorage.removeItem("appAuthExpiry");
-        } catch (error) {}
-
+    if (response.ok && data.valid && data.expiry > Date.now()) {
+      wrapper.style.display = "none";
+      return true;
     }
+
+  } catch (error) {
+    console.error("Verification server unavailable:", error);
+  }
+
+  clearVerification();
+  showVerificationForm();
+  return false;
+}
+
+// SHOW VERIFICATION FORM
+function showVerificationForm() {
+  const wrapper = document.getElementById("authScreenWrapper");
+  const form = document.getElementById("authFormScreen");
+  const success = document.getElementById("authSuccessScreen");
+
+  if (wrapper) wrapper.style.display = "flex";
+  if (form) form.style.display = "block";
+  if (success) success.style.display = "none";
+}
+
+// CLEAR EXPIRED OR INVALID ACCESS
+function clearVerification() {
+  try {
+    localStorage.removeItem("gyansprint_access_token");
+    localStorage.removeItem("appAuthExpiry");
+  } catch (error) {}
 }
 
 
