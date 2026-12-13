@@ -20,6 +20,14 @@ const apps = [
     subtitle: "Online Learning",
     url: "https://pandeyji-apnacollage.netlify.app/"
   },
+   {
+    name: "YAS OFFICER",
+    icon: "YO",
+    emoji: "🎓",
+    logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-2-U29jiiEEvx8tpYh3rkQRV_yrAhPEQZWN5PkikZuw&s",
+    subtitle: "Online Learning",
+    url: "https://ais-pre-odvtreqm2fpltvfbyppksf-835984064510.asia-northeast1.run.app/"
+  },
   {
     name: "PHYSICS WALLAH",
     icon: "PW",
