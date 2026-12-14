@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="theme-color" content="#080805">
     <title>MODGYANSPRINT</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 
@@ -15,6 +16,102 @@
       };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
+
+    <!-- GYAN SPRINT ANNOUNCEMENT CSS -->
+    <style>
+    .gyan-marquee {
+        width: 100%;
+        overflow: hidden;
+        margin: 18px 0;
+        padding: 15px 0;
+        background: linear-gradient(100deg,#17120a,#29200c,#17120a);
+        border-top: 1px solid #dcae48;
+        border-bottom: 1px solid #dcae48;
+        box-shadow: 0 4px 18px #dcae4820;
+    }
+
+    .gyan-marquee-track {
+        display: flex;
+        width: max-content;
+        animation: gyanScroll 28s linear infinite;
+    }
+
+    .gyan-marquee-group {
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0 35px;
+        white-space: nowrap;
+    }
+
+    .gyan-marquee-main {
+        color: #ffd76a;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: .3px;
+    }
+
+    .gyan-marquee-slogan {
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 7px;
+        letter-spacing: 1px;
+    }
+
+    .gyan-marquee-links {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .gyan-marquee-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 15px;
+        border-radius: 30px;
+        color: white;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .gyan-tg-link {
+        background: #168bd0;
+    }
+
+    .gyan-wa-link {
+        background: #159b58;
+    }
+
+    .gyan-marquee-links a:active {
+        transform: scale(.96);
+    }
+
+    @keyframes gyanScroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 480px) {
+        .gyan-marquee-main {
+            font-size: 12px;
+        }
+
+        .gyan-marquee-slogan {
+            font-size: 11px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .gyan-marquee-track {
+            animation: none;
+        }
+    }
+    </style>
 </head>
 
 <body data-theme="neon-gold" oncontextmenu="return false;">
@@ -31,171 +128,146 @@
     </div>
 
     <!-- NOTIFICATION UPDATES MODAL -->
-<div id="notificationModal" onclick="closeNotification(event)">
+    <div id="notificationModal" onclick="closeNotification(event)">
+        <div class="notification-panel">
 
-    <div class="notification-panel">
-
-        <div class="notification-header">
-            <div class="notification-brand">
-                <img
-                    src="https://imgbasket.com/i/OulzGZkOq5g23NF4ecPUTw.png"
-                    alt="MODGYANSPRINT"
-                >
-                <h2>MODGYANSPRINT Updates</h2>
-            </div>
-
-            <button class="notification-close"
-                    onclick="closeNotification()">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div class="notification-content">
-
-            <div class="notification-message">
-
-                <div class="notification-author">
-                    <img
-                        src="https://imgbasket.com/i/OulzGZkOq5g23NF4ecPUTw.png"
-                        alt="Admin"
-                    >
-
-                    <div>
-                        <h3>MODGYANSPRINT ADMIN</h3>
-                        <span>Latest Update</span>
-                    </div>
+            <div class="notification-header">
+                <div class="notification-brand">
+                    <img src="https://imgbasket.com/i/OulzGZkOq5g23NF4ecPUTw.png" alt="MODGYANSPRINT">
+                    <h2>MODGYANSPRINT Updates</h2>
                 </div>
 
-                <h4>कैसे हैं आप सभी विद्यार्थी? 📚</h4>
-
-                <p>
-                    आपकी पढ़ाई कैसी चल रही है?
-                    रोज थोड़ा-थोड़ा पढ़ते रहिए और अपने लक्ष्य
-                    की तरफ आगे बढ़ते रहिए।
-                    आपकी मेहनत ही आपकी सबसे बड़ी ताकत है।
-                    ❤️
-                </p>
-
-                <div class="notification-divider"></div>
-
-                <button
-                    class="notification-like"
-                    id="notificationLike"
-                    onclick="toggleNotificationLike()"
-                >
-                    <i class="fa-regular fa-heart"></i>
-                    <span id="notificationLikeCount">0 Likes</span>
+                <button class="notification-close" onclick="closeNotification()">
+                    <i class="fa-solid fa-xmark"></i>
                 </button>
-
             </div>
 
+            <div class="notification-content">
+                <div class="notification-message">
+
+                    <div class="notification-author">
+                        <img src="https://imgbasket.com/i/OulzGZkOq5g23NF4ecPUTw.png" alt="Admin">
+
+                        <div>
+                            <h3>MODGYANSPRINT ADMIN</h3>
+                            <span>Latest Update</span>
+                        </div>
+                    </div>
+
+                    <h4>कैसे हैं आप सभी विद्यार्थी? 📚</h4>
+
+                    <p>
+                        आपकी पढ़ाई कैसी चल रही है?
+                        रोज थोड़ा-थोड़ा पढ़ते रहिए और अपने लक्ष्य
+                        की तरफ आगे बढ़ते रहिए।
+                        आपकी मेहनत ही आपकी सबसे बड़ी ताकत है।
+                        ❤️
+                    </p>
+
+                    <div class="notification-divider"></div>
+
+                    <button class="notification-like" id="notificationLike" onclick="toggleNotificationLike()">
+                        <i class="fa-regular fa-heart"></i>
+                        <span id="notificationLikeCount">0 Likes</span>
+                    </button>
+
+                </div>
+            </div>
         </div>
-
-    </div>
-</div>
-
-
-
-
-
-
-
-<!-- DEVICE VERIFICATION SCREEN -->
-<div id="authScreenWrapper">
-    
-    <!-- VERIFICATION FORM -->
-    <div class="auth-card" id="authFormScreen">
-        
-        <div class="auth-logo">
-            <img src="https://imgbasket.com/i/OulzGZkOq5g23NF4ecPUTw.png" alt="Logo">
-        </div>
-        
-        <h2 class="auth-title">DEVICE VERIFICATION</h2>
-        <p class="auth-desc">
-            Enter your access key from Get Key to unlock portal (24 Hours Validity).
-        </p>
-        
-        <input
-            type="text"
-            id="accessKeyInput"
-            class="key-input"
-            maxlength="21"
-            placeholder="ENTER ACCESS KEY"
-        >
-        
-        <button class="auth-btn btn-get" onclick="openAroLinks()">
-            <i class="fa-solid fa-key" style="color: #ffd700;"></i>
-            Get Key
-        </button>
-        
-        <button class="auth-btn btn-verify" onclick="verifyUserKey()">
-            <i class="fa-solid fa-lock-open"></i>
-            Verify & Open App
-        </button>
-        
-        <button class="auth-btn btn-youtube-tutorial"
-                onclick="window.open('https://youtu.be/qN80pm0tJjk', '_blank')">
-            <i class="fa-brands fa-youtube"></i>
-            Watch Tutorial On YouTube
-        </button>
-
-        <div class="auth-telegram-text">
-            Need a key? Join our
-            <a href="https://t.me/GYAN_SPRINT" target="_blank">Telegram</a>
-        </div>
-
-        <div id="status-msg"></div>
-        
     </div>
 
+    <!-- DEVICE VERIFICATION SCREEN -->
+    <div id="authScreenWrapper">
 
-    <!-- VERIFICATION SUCCESS SCREEN -->
-    <div class="auth-card" id="authSuccessScreen" style="display: none;">
-        
-        <div class="auth-logo">
-            <i class="fa-solid fa-circle-check"
-               style="font-size: 55px; color: #22c55e;"></i>
+        <div class="auth-card" id="authFormScreen">
+
+            <div class="auth-logo">
+                <img src="https://imgbasket.com/i/OulzGZkOq5g23NF4ecPUTw.png" alt="Logo">
+            </div>
+
+            <h2 class="auth-title">DEVICE VERIFICATION</h2>
+
+            <p class="auth-desc">
+                Enter your access key from Get Key to unlock portal (24 Hours Validity).
+            </p>
+
+            <input
+                type="text"
+                id="accessKeyInput"
+                class="key-input"
+                maxlength="21"
+                placeholder="ENTER ACCESS KEY"
+            >
+
+            <button class="auth-btn btn-get" onclick="openAroLinks()">
+                <i class="fa-solid fa-key" style="color: #ffd700;"></i>
+                Get Key
+            </button>
+
+            <button class="auth-btn btn-verify" onclick="verifyUserKey()">
+                <i class="fa-solid fa-lock-open"></i>
+                Verify & Open App
+            </button>
+
+            <button class="auth-btn btn-youtube-tutorial"
+                    onclick="window.open('https://youtu.be/qN80pm0tJjk', '_blank')">
+                <i class="fa-brands fa-youtube"></i>
+                Watch Tutorial On YouTube
+            </button>
+
+            <div class="auth-telegram-text">
+                Need a key? Join our
+                <a href="https://t.me/GYAN_SPRINT" target="_blank" rel="noopener">Telegram</a>
+            </div>
+
+            <div id="status-msg"></div>
+
         </div>
 
-        <h2 class="auth-title">VERIFICATION SUCCESSFUL!</h2>
+        <!-- VERIFICATION SUCCESS SCREEN -->
+        <div class="auth-card" id="authSuccessScreen" style="display: none;">
 
-        <p class="auth-desc">
-            Your device has been verified successfully.
-            Enjoy 24 Hours Access!
-        </p>
+            <div class="auth-logo">
+                <i class="fa-solid fa-circle-check"
+                   style="font-size: 55px; color: #22c55e;"></i>
+            </div>
 
-        <button class="auth-btn btn-verify"
-                onclick="continueToSite()">
-            <i class="fa-solid fa-arrow-right"></i>
-            Continue to Site 🤠
-        </button>
-        
+            <h2 class="auth-title">VERIFICATION SUCCESSFUL!</h2>
+
+            <p class="auth-desc">
+                Your device has been verified successfully.
+                Enjoy 24 Hours Access!
+            </p>
+
+            <button class="auth-btn btn-verify" onclick="continueToSite()">
+                <i class="fa-solid fa-arrow-right"></i>
+                Continue to Site 🤠
+            </button>
+
+        </div>
     </div>
-
-</div>
-
-
-
-
-
-
-
-    
 
     <!-- COMMUNITY MODAL -->
     <div id="popupModal">
         <div class="modal-card">
             <button class="modal-close-corner" onclick="closePopup()">✕</button>
+
             <img src="https://imgbasket.com/i/OulzGZkOq5g23NF4ecPUTw.png" class="modal-logo" alt="Logo">
+
             <p class="modal-text">Get instant access to free batches, test series and study updates.</p>
+
             <div class="modal-buttons">
+
                 <a href="https://t.me/GYAN_SPRINT" target="_blank" rel="noopener" class="btn-social btn-telegram">
                     <i class="fa-brands fa-telegram"></i> Telegram Channel
                 </a>
+
                 <a href="https://whatsapp.com/channel/0029VbAJdzrCBtx94mDyLf13" target="_blank" rel="noopener" class="btn-social btn-whatsapp">
                     <i class="fa-brands fa-whatsapp"></i> WhatsApp Channel
                 </a>
+
                 <button class="btn-social btn-close-main" onclick="closePopup()">Continue</button>
+
             </div>
         </div>
     </div>
@@ -203,56 +275,81 @@
     <!-- APP DETAILS POPUP -->
     <div id="appDetailsModal" aria-hidden="true">
         <div class="app-details-modal-card">
+
             <button class="modal-close-corner" onclick="closeAppDetails()" aria-label="Close">✕</button>
+
             <div class="details-logo-wrap">
                 <img id="detailsAppLogo" src="" alt="Application logo">
             </div>
+
             <h2 id="detailsAppName">Application Name</h2>
             <p id="detailsAppSubtitle">Learning Platform</p>
+
             <div class="details-divider"></div>
+
             <p class="details-description">Tap below to open this learning application.</p>
+
             <button class="details-open-btn" onclick="openSelectedApp()">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 OPEN APP
             </button>
+
             <button class="details-cancel-btn" onclick="closeAppDetails()">CANCEL</button>
+
         </div>
     </div>
 
     <!-- SERVER SELECTION MODAL -->
     <div id="serverModal">
         <div class="modal-card">
+
             <button class="modal-close-corner" onclick="closeServerModal()">✕</button>
+
             <img id="serverModalLogo" src="" class="modal-logo" alt="Logo">
+
             <h3 id="serverModalTitle">Select Server</h3>
+
             <p class="modal-text">Please choose a server to open this app:</p>
+
             <div class="modal-buttons" id="serverButtonsList"></div>
+
         </div>
     </div>
 
     <!-- THEME SELECTION MODAL -->
     <div id="themeModal">
         <div class="modal-card theme-modal-card">
+
             <button class="modal-close-corner" onclick="closeThemeModal()">✕</button>
-            <h3 class="theme-modal-title"><i class="fa-solid fa-palette"></i> Select Theme</h3>
+
+            <h3 class="theme-modal-title">
+                <i class="fa-solid fa-palette"></i> Select Theme
+            </h3>
+
             <p class="modal-text">Choose your preferred portal style:</p>
+
             <div class="modal-buttons">
+
                 <button class="theme-option-btn" onclick="setTheme('white')">
                     <span class="theme-circle" style="background:#fff"></span>
                     <span><b>White Theme</b><small>Clean & Bright Light Mode</small></span>
                 </button>
+
                 <button class="theme-option-btn" onclick="setTheme('black')">
                     <span class="theme-circle" style="background:#000"></span>
                     <span><b>Black Theme</b><small>Pure AMOLED Dark Night</small></span>
                 </button>
+
                 <button class="theme-option-btn" onclick="setTheme('neon-gold')">
                     <span class="theme-circle" style="background:#dcae48"></span>
                     <span><b>Neon Gold Theme</b><small>Premium Gold Style</small></span>
                 </button>
+
                 <button class="theme-option-btn" onclick="setTheme('neon-cyberpunk')">
                     <span class="theme-circle" style="background:#ff007f"></span>
                     <span><b>Neon Cyberpunk</b><small>Ultra Modern Pink Theme</small></span>
                 </button>
+
             </div>
         </div>
     </div>
@@ -265,57 +362,157 @@
 
         <!-- HERO -->
         <section class="hero-section">
+
             <div class="hero-top">
+
                 <div class="hero-logo-ring">
                     <img src="https://imgbasket.com/i/OulzGZkOq5g23NF4ecPUTw.png" alt="MODGYANSPRINT">
                 </div>
-                
-<button class="hero-notification" onclick="openNotification()" aria-label="Notifications">
-    <i class="fa-regular fa-bell"></i>
-    <span class="notification-dot"></span>
-</button>
+
+                <button class="hero-notification" onclick="openNotification()" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
 
             </div>
 
             <h1>Welcome to<br><span>MODGYANSPRINT</span></h1>
-            <p class="hero-tagline">Education Must Be <strong>Free</strong> For Everyone</p>
+
+            <p class="hero-tagline">
+                Education Must Be <strong>Free</strong> For Everyone
+            </p>
+
         </section>
+
+        <!-- GYAN SPRINT MOVING ANNOUNCEMENT -->
+        <div class="gyan-marquee">
+
+            <div class="gyan-marquee-track">
+
+                <div class="gyan-marquee-group">
+
+                    <div class="gyan-marquee-main">
+                        🎓 GYAN SPRINT पर उपलब्ध सभी Applications का Free Access प्राप्त करें। पढ़ें, सीखें और आगे बढ़ें!
+                    </div>
+
+                    <div class="gyan-marquee-slogan">
+                        Study Smart. Learn More. Grow More.
+                    </div>
+
+                    <div class="gyan-marquee-links">
+
+                        <a href="https://t.me/GYAN_SPRINT"
+                           target="_blank"
+                           rel="noopener"
+                           class="gyan-tg-link">
+                            <i class="fa-brands fa-telegram"></i>
+                            Join Telegram
+                        </a>
+
+                        <a href="https://whatsapp.com/channel/0029VbAJdzrCBtx94mDyLf13"
+                           target="_blank"
+                           rel="noopener"
+                           class="gyan-wa-link">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Join WhatsApp
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="gyan-marquee-group" aria-hidden="true">
+
+                    <div class="gyan-marquee-main">
+                        🎓 GYAN SPRINT पर उपलब्ध सभी Applications का Free Access प्राप्त करें। पढ़ें, सीखें और आगे बढ़ें!
+                    </div>
+
+                    <div class="gyan-marquee-slogan">
+                        Study Smart. Learn More. Grow More.
+                    </div>
+
+                    <div class="gyan-marquee-links">
+
+                        <a href="https://t.me/GYAN_SPRINT"
+                           tabindex="-1"
+                           class="gyan-tg-link">
+                            <i class="fa-brands fa-telegram"></i>
+                            Join Telegram
+                        </a>
+
+                        <a href="https://whatsapp.com/channel/0029VbAJdzrCBtx94mDyLf13"
+                           tabindex="-1"
+                           class="gyan-wa-link">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Join WhatsApp
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
 
         <!-- TELEGRAM BANNER -->
         <div class="telegram-banner-box">
+
             <a href="https://t.me/GYAN_SPRINT" target="_blank" rel="noopener" class="telegram-banner">
+
                 <div class="tg-left">
+
                     <div class="tg-icon-circle">
                         <i class="fa-brands fa-telegram"></i>
                     </div>
+
                     <div class="tg-text">
                         <h4>Join Our Telegram</h4>
-                        <p><span class="tg-sub-dot"></span> 51,458 JOINED <span class="tg-separator">•</span> Backup & Updates</p>
+                        <p>
+                            <span class="tg-sub-dot"></span>
+                            51,458 JOINED
+                            <span class="tg-separator">•</span>
+                            Backup & Updates
+                        </p>
                     </div>
+
                 </div>
+
                 <span class="tg-join-btn">JOIN</span>
+
             </a>
         </div>
 
         <!-- SEARCH -->
         <div class="header-search">
+
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchInput" placeholder="Search platforms or exams..." autocomplete="off">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search platforms or exams..."
+                    autocomplete="off"
+                >
             </div>
+
         </div>
 
         <!-- SECTION TITLE -->
         <div class="section-title">
+
             <div class="title-with-dot">
                 <span class="live-dot" id="live-dot-indicator"></span>
                 <span id="section-label">All Active Apps</span>
             </div>
+
             <span id="header-count">0 Available</span>
+
         </div>
 
         <!-- APPS -->
         <section class="app-list" id="tab-active"></section>
+
         <section class="app-list hidden" id="tab-favorites"></section>
 
         <!-- FOOTER -->
@@ -323,24 +520,30 @@
             <p>© 2026 MODGYANSPRINT</p>
             <span>EDUCATION • LEARNING • GROWTH</span>
         </footer>
+
     </main>
 
     <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
+
         <button class="nav-item active" id="nav-active" onclick="switchTab('active', this)">
             <i class="fa-solid fa-house"></i>
             <span>Home</span>
         </button>
+
         <button class="nav-item" id="nav-favorites" onclick="switchTab('favorites', this)">
             <i class="fa-solid fa-heart"></i>
             <span>Favorites</span>
         </button>
+
         <button class="nav-item" onclick="openThemeModal()">
             <i class="fa-solid fa-palette"></i>
             <span>Theme</span>
         </button>
+
     </nav>
 
     <script src="script.js"></script>
+
 </body>
 </html>
