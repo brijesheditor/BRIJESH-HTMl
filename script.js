@@ -53,12 +53,12 @@ const apps = [
     url: "https://brijesheditor.github.io/Gyan-Sprint/rao.html"
   },
   {
-    name: "KGS",
+    name: "KGS BATCHES",
     icon: "KGS",
     emoji: "📚",
     logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREKDmcV-Z0RVf6IH1tntVQUQoZFGGi-I_7DD-RkKkjHA&s=10",
     subtitle: "Online Learning",
-    url: "https://www.study-mate.in/batches"
+    url: "https://sahukgs.com/batches"
   },
   {
     name: "NEXT TOPPERS",
@@ -90,7 +90,7 @@ const apps = [
     emoji: "👨‍🏫",
     logo: "https://i.postimg.cc/FsRqbBxp/file-0000000046b0820babe3587df64706c1.png",
     subtitle: "Smart learning Platform",
-    url: "https://vidyagram.studybeepro.site"
+    url: "https://studyapkmod.ai.studio/vidyagram"
   },
   {
     name: "KGS TEST",
@@ -98,7 +98,7 @@ const apps = [
     emoji: "📝",
     logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREKDmcV-Z0RVf6IH1tntVQUQoZFGGi-I_7DD-RkKkjHA&s=10",
     subtitle: "Learning Platform",
-    url: "https://test.study-mate.in/batches"
+    url: "http://test.sahukgs.com"
   },
   {
     name: "GYAN SPRINT BOOKS",
