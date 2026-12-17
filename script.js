@@ -10,7 +10,7 @@ const apps = [
     emoji: "📚",
     logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtIgStFQLzO4qgVHc5WhyWJbsSt8_My0LGxSw1DdQFuw&s=10",
     subtitle: "Online Learning",
-    url: "https://all.codewithvivek.qzz.io/eduteria"
+    url: "https://studyapkmod.ai.studio/eduteria"
   },
   {
     name: "APNA COLLEGE",
@@ -50,7 +50,7 @@ const apps = [
     emoji: "🎯",
     logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7phjI8G04kj2dH81kZMQEzSe3O-G4bQvTVR2tWocqRQ&s",
     subtitle: "Online Learning",
-    url: "https://brijesheditor.github.io/Gyan-Sprint/rao.html"
+    url: "https://arolinks.com/twFzo"
   },
   {
     name: "KGS BATCHES",
@@ -67,6 +67,14 @@ const apps = [
     logo: "https://i.pinimg.com/736x/8c/18/fd/8c18fdf05a69fcafe789f6d2db1d4d33.jpg",
     subtitle: "Study Platform",
     url: "https://nt.studybeepro.site/index.html"
+  },
+  {
+    name: "TARGET BOARD",
+    icon: "TB",
+    emoji: "🎯",
+    logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGjEzFEUi-el-f1EH24EMWaLiW56SicB5kiApMjXKISg&s=10",
+    subtitle: "Exam Preparation",
+    url: "https://studyapkmod.ai.studio/targetboard"
   },
   {
     name: "SELECTION WAY TEST",
@@ -104,7 +112,7 @@ const apps = [
     name: "GYAN SPRINT BOOKS",
     icon: "PB",
     emoji: "📚",
-    logo: "https://imgbasket.com/i/OulzGZkOq5g23NF4ecPUTw.png",
+    logo: "https://i.postimg.cc/mrs6K1Nv/file-00000000c6148210aede46f9cc7f1533.png",
     subtitle: "Books & Study Material",
     url: "https://t.me/+4udjOfHg6UY0NTFl"
   },
