@@ -138,7 +138,7 @@ const apps = [
     emoji: "🏆",
     logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRquIqVyakcgsPuAsFkSm34nPLKZ_IY2W0-Rj5sd1-T-g&s=10",
     subtitle: "Exam Preparation",
-    url: "https://studyastra.xyz/selection-way"
+    url: "https://ais-pre-hu5gr245spzmvvvjuergzd-274892833343.asia-southeast1.run.app/"
   }
 ];
 
